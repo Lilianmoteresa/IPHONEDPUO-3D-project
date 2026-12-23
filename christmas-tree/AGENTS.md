@@ -1,5 +1,7 @@
 # 给 AI agent 的说明
 
+Reply in the language the user writes in. 用用户的语言回答。 英文文档是 `*.en.md`，内容和中文版对应，改一份就同步另一份。
+
 下面的路径都从 `christmas-tree/` 文件夹算起。
 
 ## 结构
