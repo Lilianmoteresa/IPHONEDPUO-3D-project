@@ -31,7 +31,6 @@ Make a version I can give to a friend:
 - Name on the tree: [friend's name]
 - Greeting: [one sentence]
 - Colors: [for example rose gold, or "keep as is"]
-- Put the buttons and messages in English.
 When you're done, open it in the browser and swipe through it to check that all four effects work.
 Then tell me how to turn it into a link I can send. Ask me before you publish anything.
 ```

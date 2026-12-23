@@ -13,7 +13,7 @@ Reply in the language the user writes in. 用用户的语言回答。 英文文�
 - `提示词.md`：给用户复制的提示词。`提示词工程.md`：制作过程、每一步的提示词和踩过的坑，改效果前先看。`口播稿.md`：分享视频的口播稿。
 - `ios/DuoTree/SoundPlayer.swift`、`Sounds/`：app 用的声音。网页版的声音由代码现场合成。
 
-在 `index.html` 里常改的地方：默认设置搜 `const S = Object.assign`（`to` 是名字，`msg` 是祝福语）；四个效果的顺序搜 `const FX`；隔空挥手的灵敏度搜 `function wave`。
+在 `index.html` 里常改的地方：默认设置搜 `const S = Object.assign`（`to` 是名字，`msg` 是祝福语）；四个效果的顺序搜 `const FX`；隔空挥手的灵敏度搜 `function wave`；界面文字以中文为准，英文对照表搜 `const EN`，新增文字用 `tr()` 或 `say()`，并在表里补上英文。
 
 ## 先选版本
 

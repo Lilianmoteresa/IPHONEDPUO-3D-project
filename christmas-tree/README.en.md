@@ -6,7 +6,7 @@ A Christmas tree made of tens of thousands of points of light. Swipe, and it tur
 
 ![Preview of the Christmas tree](docs/preview.jpg)
 
-**Play it now: [lilianmoteresa.github.io/IPHONEDPUO-3D-project/christmas-tree](https://lilianmoteresa.github.io/IPHONEDPUO-3D-project/christmas-tree/)**. It works on phones and computers, with nothing to install. The buttons are in Chinese for now; the list below says what they do.
+**Play it now: [lilianmoteresa.github.io/IPHONEDPUO-3D-project/christmas-tree](https://lilianmoteresa.github.io/IPHONEDPUO-3D-project/christmas-tree/)**. It works on phones and computers, with nothing to install. It opens in English or Chinese to match your browser, and the button at the top right switches between them. This link always opens in English: [https://lilianmoteresa.github.io/IPHONEDPUO-3D-project/christmas-tree/#en](https://lilianmoteresa.github.io/IPHONEDPUO-3D-project/christmas-tree/#en).
 
 | What you have | What to use | What you get |
 |---|---|---|
@@ -29,15 +29,9 @@ To change the name for a friend, or to make something else the same way, see the
 
 ## How to play
 
-- **Full screen**: the button at the top right (全屏), or the F key. If an iPhone says it isn't supported, choose "Add to Home Screen" in Safari and open the tree from its icon.
+- **Full screen**: the button at the top right, or the F key. If an iPhone says it isn't supported, choose "Add to Home Screen" in Safari and open the tree from its icon.
 - **Swipe left or right**: change the effect (starlight tree, nebula, name, bow tree).
-- **Tap an empty spot**: open the menu.
-  - 写名字: write a name and a greeting
-  - 挂照片: hang photos
-  - 自动播放: autoplay
-  - 烟花: fireworks
-  - 音乐: music
-  - 设置: settings
+- **Tap an empty spot**: open the menu, where you can write a name, hang photos, set off fireworks, play music and change settings.
 - **Spread or pinch two fingers**: scatter or gather the lights.
 
 Names and photos stay in your own browser. Nothing is uploaded.

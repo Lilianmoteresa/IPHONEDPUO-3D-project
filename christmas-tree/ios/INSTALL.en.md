@@ -22,15 +22,15 @@ With a free Apple ID, the app stops opening after 7 days. Run it again from Xcod
 
 ## Changing effects in the air
 
-Wave your palm left or right in front of the front camera to change the effect. To turn this off, open settings (设置) and switch off 隔空滑动.
+Wave your palm left or right in front of the front camera to change the effect. To turn this off, open Settings and switch off Wave in the air.
 
 ## If something looks wrong
 
-The settings are in Chinese:
+The app follows the phone's language. To switch, tap an empty spot and use the button at the top right.
 
-- The tree follows your head the wrong way: turn on 左右反过来 (swap left and right).
-- The tree lies on the upright half: turn on 地面换到另一半 (move the floor to the other half).
-- The perspective is too strong or too weak: adjust 眼睛距离 (eye distance).
+- The tree follows your head the wrong way: turn on Swap left and right.
+- The tree lies on the upright half: turn on Floor on the other half.
+- The perspective is too strong or too weak: adjust Eye distance.
 - Xcode shows red errors: send the text or a screenshot to your AI agent.
 
 ## Files

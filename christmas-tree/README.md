@@ -30,6 +30,7 @@
 ## 怎么玩
 
 - 右上角“全屏”按钮，或按键盘 F：进入、退出全屏。iPhone 如果提示不支持，在 Safari 里“添加到主屏幕”，从图标打开就是全屏
+- 右上角“EN / 中文”：切换语言。第一次打开会跟随浏览器的语言；发给国外朋友可以用 [https://lilianmoteresa.github.io/IPHONEDPUO-3D-project/christmas-tree/#en](https://lilianmoteresa.github.io/IPHONEDPUO-3D-project/christmas-tree/#en)，直接是英文
 - 左右滑动：换效果（星光树、星云、名字、蝴蝶结树）
 - 点一下空白处：出现菜单（写名字、挂照片、烟花、音乐）
 - 两指张开、捏合：打散、收拢

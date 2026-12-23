@@ -38,7 +38,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
 .row button:active{background:rgba(214,232,250,.26)}
 .row svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .tools [aria-pressed=true]{color:var(--lit)!important;background:none!important}
-@media(max-width:430px){.row button{padding:0 9.5px;font-size:14px}.tools button{flex-direction:column;gap:0;min-height:50px;font-size:13px;padding:4px 8px}}
+@media(max-width:500px){.row button{padding:0 9.5px;font-size:14px}.tools button{flex-direction:column;gap:0;min-height:50px;font-size:13px;padding:4px 8px}}
 #hint,#toast,#track,#fx{position:fixed;left:50%;transform:translateX(-50%);font-size:14px;color:var(--soft);text-align:center;pointer-events:none;white-space:nowrap}
 #hint{text-shadow:0 0 10px #000,0 0 4px #000;bottom:calc(128px + env(safe-area-inset-bottom));opacity:0;transition:opacity .4s}.hud #hint{opacity:.9}
 #fx{top:calc(20px + env(safe-area-inset-top));opacity:0;transition:opacity .35s;display:grid;gap:7px;justify-items:center;text-shadow:0 0 8px #000}.fx #fx{opacity:1}#fx b{font-size:16px;font-weight:500;color:var(--ink)}#fx span{display:flex;gap:7px}#fx i{width:6px;height:6px;border-radius:50%;background:rgba(220,232,245,.32)}#fx i.on{background:var(--lit)}
@@ -62,11 +62,12 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer;border:0;ba
     <button id="bSet"><svg viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>设置</button>
   </div>
 </div>
-<button id="full" hidden aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>全屏</span></button>
+<div id="top"><button id="lang" lang="en">EN</button><button id="full" hidden aria-label="全屏"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg><span>全屏</span></button></div>
 <style>
-#full{position:fixed;z-index:2;right:calc(14px + env(safe-area-inset-right));top:calc(14px + env(safe-area-inset-top));display:flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:22px;background:rgba(10,15,24,.62);border:1px solid var(--line);opacity:0;pointer-events:none;transition:opacity .5s}
-#full[hidden]{display:none}#full:not([hidden])~#toast{top:calc(70px + env(safe-area-inset-top))}#full svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
-.hud #full,#full.first,#full:focus-visible{opacity:1;pointer-events:auto}
+#top{position:fixed;z-index:2;right:calc(14px + env(safe-area-inset-right));top:calc(14px + env(safe-area-inset-top));display:flex;gap:8px;opacity:0;pointer-events:none;transition:opacity .5s}#top button{display:flex;align-items:center;gap:7px;min-height:44px;padding:0 16px;border-radius:22px;background:rgba(10,15,24,.62);border:1px solid var(--line)}
+#top #full[hidden]{display:none}#top~#toast{top:calc(70px + env(safe-area-inset-top))}#full svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+html[lang=en] #thumbs button::after{content:"Remove"}
+.hud #top,#top.first,#top:focus-within{opacity:1;pointer-events:auto}
 :fullscreen:not(:has(.hud)) canvas,:-webkit-full-screen:not(:has(.hud)) canvas{cursor:none!important}
 </style>
 <p id="hint" style="margin:0">左右滑动，换下一个效果</p>
@@ -693,6 +694,89 @@ const store = { get(k,d){ try { return JSON.parse(localStorage.getItem('duo-tree
 
 const S = Object.assign({ theme:0, to:'', msg:'Merry Christmas', from:'', dots:true, spin:true, hand:false, wave:true, mirror:false, dist:1, stance:'auto', flip:false, film:false, filmEl:52, filmD:22, sound:true }, store.get('card',{}));
 const save = () => { const {theme,to,msg,from,dots,spin,hand,wave,mirror,dist,stance,flip,film,filmEl,filmD,sound} = S; store.set('card',{theme,to,msg,from,dots,spin,hand,wave,mirror,dist,stance,flip,film,filmEl,filmD,sound}); };
+// ── Two languages: the page is written in Chinese, and English is looked up here
+const EN = {
+  "圣诞树": "Christmas tree",
+  "会随手势变化的粒子圣诞树": "A Christmas tree of light that changes with your gestures",
+  "这个浏览器不能显示 3D 画面，换 Safari 或 Chrome 打开试试。": "This browser can't show 3D. Try Safari or Chrome.",
+  "上一张": "Previous",
+  "放回树上": "Back to the tree",
+  "下一张": "Next",
+  "形状": "Shapes",
+  "工具": "Tools",
+  "星光树": "Starlight",
+  "星云": "Nebula",
+  "名字": "Name",
+  "蝴蝶结树": "Bow",
+  "星环": "Ring",
+  "爱心": "Heart",
+  "写名字": "Write",
+  "挂照片": "Photos",
+  "自动播放": "Auto",
+  "拍摄": "Film",
+  "烟花": "Fireworks",
+  "音乐": "Music",
+  "设置": "Settings",
+  "全屏": "Full screen",
+  "退出全屏": "Exit full screen",
+  "左右滑动，换下一个效果": "Swipe left or right to change the effect",
+  "隔空挥一挥手，或在屏幕上左右滑动": "Wave in the air, or swipe on the screen",
+  "写在树下": "Write under the tree",
+  "送给谁": "To",
+  "落款": "From",
+  "你的名字，可不填": "Optional",
+  "祝福语": "Greeting",
+  "取消": "Cancel",
+  "放飞到树顶": "Send it to the star",
+  "树上的照片": "Photos on the tree",
+  "还没有照片。": "No photos yet.",
+  "完成": "Done",
+  "再加几张": "Add more",
+  "隔空滑动": "Wave in the air",
+  "手掌对着镜头左右一挥，换下一个效果": "Wave your palm at the camera to change the effect",
+  "隔空捏": "Pinch in the air",
+  "先捏住拇指和食指停一下，再张开或捏合": "Hold thumb and finger together, then spread or pinch",
+  "特效音": "Sound effects",
+  "自己慢慢转": "Turn slowly by itself",
+  "背景点阵": "Dots in the background",
+  "让纵深更明显": "Makes the depth clearer",
+  "摆放方式": "Position",
+  "自动": "Automatic",
+  "放在桌上": "On a table",
+  "拿在手里": "In my hand",
+  "地面换到另一半": "Floor on the other half",
+  "左右反过来": "Swap left and right",
+  "头往右、画面跟错方向时打开": "Turn on if the picture follows your head the wrong way",
+  "拍摄时镜头离屏幕": "Camera distance when filming",
+  "15 到 45 厘米": "15 to 45 cm",
+  "眼睛距离": "Eye distance",
+  "重新长一次": "Grow again",
+  "正在找你的脸…": "Looking for your face…",
+  "已跟踪你的眼睛": "Following your eyes",
+  "没有相机权限": "No camera permission",
+  "找不到前置摄像头": "No front camera found",
+  "镜头高度 {}°": "Camera height {}°",
+  "{} 张照片打不开，换成 JPG 或 PNG 再试": "{} photo(s) couldn't be opened. Try JPG or PNG.",
+  "第 {} 张照片": "Photo {}",
+  "取下这张": "Take this one down",
+  "取下第 {} 张照片": "Take down photo {}",
+  "拍摄视角：画面对着镜头，不再跟着你。上下滑动，调到树看着最直": "Filming view: drawn for the camera, not for you. Swipe up or down until the tree looks straight",
+  "已回到跟着你的眼睛": "Following your eyes again",
+  "点浏览器的分享按钮，选“添加到主屏幕”，从图标打开就是全屏": "Tap Share, then Add to Home Screen. Opened from its icon, it fills the screen",
+  "这里不能全屏，请用浏览器直接打开这个文件": "Full screen isn't available here. Open this file directly in a browser",
+  "这台设备不能播放声音": "This device can't play sound",
+};
+let lang = location.hash==='#en'?'en':location.hash==='#zh'?'zh':store.get('lang',null)||(/^zh/i.test(navigator.language)?'zh':'en');
+const tr = (zh,n) => (lang==='en'&&EN[zh]||zh).replace('{}',n);
+const say = (el,zh) => { el.textContent=zh; const t=el.firstChild; if(t){ t.zh=zh; t.nodeValue=tr(zh); } };
+function setLang(to){
+  lang=to; document.documentElement.lang=to==='en'?'en':'zh-CN'; document.title=tr('圣诞树');
+  const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,n=>/^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName)?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT);
+  while(walk.nextNode()){ const n=walk.currentNode; n.zh??=n.nodeValue; if(EN[n.zh.trim()]) n.nodeValue=tr(n.zh.trim()); }
+  for(const el of document.querySelectorAll('[aria-label],[placeholder]')) for(const a of ['aria-label','placeholder']){ const v=el.getAttribute(a); if(v===null) continue; const k='zh-'+a; if(!el[k]) el[k]=v; if(EN[el[k]]) el.setAttribute(a,tr(el[k])); }
+  $('lang').textContent=to==='en'?'中文':'EN'; $('lang').setAttribute('aria-label',to==='en'?'切换到中文':'Switch to English');
+}
+setLang(lang);
 const LATIN = '"Great Vibes"', HAN = '"Ma Shan Zheng"', scriptFont = px => `${px}px ${LATIN}, ${HAN}, "Kaiti SC", "PingFang SC", cursive`;
 const hasHan = s => /[\u2e80-\u9fff\uf900-\ufaff]/.test(s);
 
@@ -829,7 +913,7 @@ function effect(i,dir=1){
   fx=(i+FX.length)%FX.length; const [name,to,th]=FX[fx]; S.theme=th; save(); yawV+=dir*(to==='tree'?1.8:.5); autoT=5.5;
   if(to===shape){ bake(); Object.assign(M,{a:'cur',b:to,t:0,tt:1,manual:false,back:false,sw:2.3}); tell({t:'haptic',k:'soft'}); marks(); } else go(to);
   sfx(fx===3?'bow':to); if(to==='tree'){ burst([0,4,0],50,.9); if(!calm){ firework(1.7,{vol:.8}); nextWork=10; } } else for(let k=works.length-1;k>=0;k--) if(T<works[k].t0) works.splice(k,1);
-  $('fxName').textContent=name; document.body.classList.add('fx'); clearTimeout(fxT); fxT=setTimeout(()=>document.body.classList.remove('fx'),1900);
+  say($('fxName'),name); document.body.classList.add('fx'); clearTimeout(fxT); fxT=setTimeout(()=>document.body.classList.remove('fx'),1900);
 }
 function marks(){
   if(shape==='tree') fx=S.theme?3:0; else if(shape==='nebula') fx=1; else if(shape==='word') fx=2;
@@ -898,7 +982,7 @@ const dev={ fold:null, angle:Math.PI, stance:S.stance, flip:S.flip, cam:null, ey
 let W=innerWidth, Hh=innerHeight, dpr=1, quality=1, L=makeLayout(W,Hh,dev), eye=[...L.eye], angle=Math.PI, yaw=.3, yawV=0, touchAt=-9, look=[0,0], tilt=0;
 window.duo = m => { // called by the iPhone Duo app, once per frame
   if('a' in m) dev.angle=m.a??Math.PI; if('f' in m) dev.fold=m.f; if('c' in m) dev.cam=m.c;
-  if(m.e){ dev.eye=m.e; dev.eyeAt=now; } if('h' in m) handFrame(m.h); if('s' in m && m.s!==window.duo.s){ window.duo.s=m.s; $('track').textContent={searching:'正在找你的脸…',tracking:'已跟踪你的眼睛',unauthorized:'没有相机权限',unavailable:'找不到前置摄像头',off:''}[m.s]??''; } };
+  if(m.e){ dev.eye=m.e; dev.eyeAt=now; } if('h' in m) handFrame(m.h); if('s' in m && m.s!==window.duo.s){ window.duo.s=m.s; say($('track'),{searching:'正在找你的脸…',tracking:'已跟踪你的眼睛',unauthorized:'没有相机权限',unavailable:'找不到前置摄像头',off:''}[m.s]??''); } };
 // ── Hands in the air
 // h = {x, y, s, d, t}: palm centre and palm length in picture widths, thumb-to-index gap (null when the fingers are blurred), time of the camera frame.
 const hand={seen:-9,on:false,x:null,t:0,path:[],fired:-9,dir:0,armed:true,held:0};
@@ -1077,7 +1161,7 @@ canvas.addEventListener('pointermove',e=>{
   if(e.pointerType==='mouse'){ look=[(e.clientX/W-.5)*2,(e.clientY/Hh-.5)*-2]; if(!pt.size) canvas.style.cursor=hitCard(e.clientX,e.clientY)>=0||open>=0?'pointer':'grab'; }
   const o=pt.get(e.pointerId); if(!o) return; const dyy=e.clientY-o[1]; pt.set(e.pointerId,[e.clientX,e.clientY]); touchAt=now; touchPx=[e.clientX,e.clientY];
   if(G.mode==='pinch'){ if(pt.size>1) pinchMove(gap()/G.d); return; }
-  if(G.mode==='tilt'){ if(L.mode==='flat') tilt=clamp(tilt+dyy*.0022,-.28,.75); else if(S.film){ S.filmEl=clamp(S.filmEl+dyy*.10,20,78); toast('镜头高度 '+Math.round(S.filmEl)+'°'); } return; }
+  if(G.mode==='tilt'){ if(L.mode==='flat') tilt=clamp(tilt+dyy*.0022,-.28,.75); else if(S.film){ S.filmEl=clamp(S.filmEl+dyy*.10,20,78); toast(tr('镜头高度 {}°',Math.round(S.filmEl))); } return; }
   if(G.mode==='done') return;
   const [x,y]=hub(), dx=x-G.x, dy=y-G.y, l=pt.size>1?Math.abs(Math.log2(gap()/G.d)):0; G.far=Math.max(G.far,Math.hypot(dx,dy));
   if(Math.abs(dx)>32&&Math.abs(dx)>Math.abs(dy)*1.05){ G.mode='done'; touchTo=.7; setTimeout(()=>touchTo=0,160); $('hint').hidden=true; swipe(dx<0?1:-1); return; }
@@ -1103,8 +1187,8 @@ const savePhotos=async()=>{ try { const d=await db(), s=d.transaction('photos','
 async function hang(src){ const im=new Image(); im.src=src; await im.decode(); const c=document.createElement('canvas'), ar=clamp(im.width/im.height,.66,1.5), k=Math.min(1,1000/Math.max(im.width,im.height)); let sw=im.width,sh=im.height; if(sw/sh>ar) sw=sh*ar; else sh=sw/ar;
   c.width=Math.max(2,sw*k|0); c.height=Math.max(2,sh*k|0); c.getContext('2d').drawImage(im,(im.width-sw)/2,(im.height-sh)/2,sw,sh,0,0,c.width,c.height); photos.push({tex:texture(c),ar,src:c.toDataURL('image/jpeg',.86),cur:[0,0,0,0],w:[0,0,0]}); }
 async function addFiles(files){ let bad=0; for(const f of [...files].slice(0,16-photos.length)){ const u=URL.createObjectURL(f); try { await hang(u); } catch { bad++; } URL.revokeObjectURL(u); }
-  savePhotos(); thumbs(); if(bad) toast(bad+' 张照片打不开，换成 JPG 或 PNG 再试'); if(photos.length){ sheet(null); if(shape!=='planet') go('planet'); burst([0,4,0],60,.9); } }
-function thumbs(){ const box=$('thumbs'); box.replaceChildren(...photos.map((p,i)=>{ const b=document.createElement('button'), im=new Image(); im.src=p.src; im.alt='第 '+(i+1)+' 张照片'; b.append(im); b.title='取下这张'; b.setAttribute('aria-label','取下第 '+(i+1)+' 张照片'); b.onclick=()=>{ gl.deleteTexture(p.tex); photos.splice(i,1); savePhotos(); thumbs(); }; return b; })); $('none').hidden=!!photos.length; }
+  savePhotos(); thumbs(); if(bad) toast(tr('{} 张照片打不开，换成 JPG 或 PNG 再试',bad)); if(photos.length){ sheet(null); if(shape!=='planet') go('planet'); burst([0,4,0],60,.9); } }
+function thumbs(){ const box=$('thumbs'); box.replaceChildren(...photos.map((p,i)=>{ const b=document.createElement('button'), im=new Image(); im.src=p.src; im.alt=tr('第 {} 张照片',i+1); b.append(im); b.title=tr('取下这张'); b.setAttribute('aria-label',tr('取下第 {} 张照片',i+1)); b.onclick=()=>{ gl.deleteTexture(p.tex); photos.splice(i,1); savePhotos(); thumbs(); }; return b; })); $('none').hidden=!!photos.length; }
 $('file').onchange=e=>{ addFiles(e.target.files); e.target.value=''; };
 addEventListener('dragover',e=>e.preventDefault()); addEventListener('drop',e=>{ e.preventDefault(); if(e.dataTransfer?.files.length) addFiles(e.dataTransfer.files); });
 
@@ -1120,7 +1204,7 @@ $('bName').onclick=()=>{ $('to').value=S.to; $('msg').value=S.msg; $('from').val
 $('names').onsubmit=async e=>{ e.preventDefault(); S.to=$('to').value.trim(); S.msg=$('msg').value.trim()||'Merry Christmas'; S.from=$('from').value.trim(); save(); document.activeElement?.blur(); sheet(null); store.set('named',true); await writeMessage(); writeWord(); fly(); };
 $('bPhoto').onclick=()=>{ thumbs(); photos.length?sheet('album'):$('file').click(); }; $('more').onclick=()=>$('file').click();
 $('bAuto').onclick=()=>{ auto=!auto; $('bAuto').setAttribute('aria-pressed',auto); if(auto){ hud(true,1300); S.theme=0; bow=0; if(shape!=='tree') go('tree',{tapped:false}); grow=0; reveal=0; marks(); autoT=5; audio(); setTimeout(()=>sfx('grow'),60); } };
-$('bFilm').onclick=()=>{ S.film=!S.film; save(); $('bFilm').setAttribute('aria-pressed',S.film); toast(S.film?'拍摄视角：画面对着镜头，不再跟着你。上下滑动，调到树看着最直':'已回到跟着你的眼睛'); hud(true,S.film?2600:7000); }; $('bFilm').setAttribute('aria-pressed',S.film);
+$('bFilm').onclick=()=>{ S.film=!S.film; save(); $('bFilm').setAttribute('aria-pressed',S.film); toast(S.film?tr('拍摄视角：画面对着镜头，不再跟着你。上下滑动，调到树看着最直'):tr('已回到跟着你的眼睛')); hud(true,S.film?2600:7000); }; $('bFilm').setAttribute('aria-pressed',S.film);
 $('bFire').onclick=show; $('bMusic').onclick=()=>music(); $('bSet').onclick=()=>sheet('settings');
 $('prev').onclick=()=>step(-1); $('next').onclick=()=>step(1); $('shut').onclick=closePhoto;
 for(const [id,k] of [['sSpin','spin'],['sDots','dots'],['sHand','hand'],['sWave','wave'],['sMirror','mirror'],['sFlip','flip'],['sSound','sound']]){ $(id).checked=S[k]; $(id).onchange=e=>{ S[k]=e.target.checked; save(); if(k==='hand'||k==='wave') wantHand(); }; }
@@ -1128,11 +1212,13 @@ $('sDist').value=S.dist; $('sDist').oninput=e=>{ S.dist=+e.target.value; save();
 $('replay').onclick=()=>{ sheet(null); go('tree',{tapped:false}); grow=0; reveal=0; bow=0; sfx('grow'); };
 // Full screen: a button, or the F key. iPhones without it get there from the home screen icon instead.
 { const el=document.documentElement, on=()=>document.fullscreenElement||document.webkitFullscreenElement, can=el.requestFullscreen||el.webkitRequestFullscreen, alone=navigator.standalone||matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches;
-  const flip=async()=>{ if(!can){ toast('点浏览器的分享按钮，选“添加到主屏幕”，从图标打开就是全屏'); return; } try { await (on()?(document.exitFullscreen||document.webkitExitFullscreen).call(document):can.call(el)); } catch { toast('这里不能全屏，请用浏览器直接打开这个文件'); } };
-  if(!native&&!alone){ $('full').hidden=false; $('full').classList.add('first'); setTimeout(()=>$('full').classList.remove('first'),9000); $('full').onclick=()=>{ $('full').classList.remove('first'); flip(); };
-    for(const ev of ['fullscreenchange','webkitfullscreenchange']) document.addEventListener(ev,()=>{ $('full').lastElementChild.textContent=on()?'退出全屏':'全屏'; $('full').setAttribute('aria-label',on()?'退出全屏':'全屏'); if(on()) hud(false); });
+  const flip=async()=>{ if(!can){ toast(tr('点浏览器的分享按钮，选“添加到主屏幕”，从图标打开就是全屏')); return; } try { await (on()?(document.exitFullscreen||document.webkitExitFullscreen).call(document):can.call(el)); } catch { toast(tr('这里不能全屏，请用浏览器直接打开这个文件')); } };
+  if(!native){ $('top').classList.add('first'); setTimeout(()=>$('top').classList.remove('first'),9000); }
+  $('lang').onclick=()=>{ const to=lang==='en'?'zh':'en'; store.set('lang',to); setLang(to); thumbs(); $('lang').blur(); hud(true); };
+  if(!native&&!alone){ $('full').hidden=false; $('full').onclick=()=>{ $('top').classList.remove('first'); $('full').blur(); flip(); };
+    for(const ev of ['fullscreenchange','webkitfullscreenchange']) document.addEventListener(ev,()=>{ const t=on()?'退出全屏':'全屏'; say($('full').lastElementChild,t); $('full')['zh-aria-label']=t; $('full').setAttribute('aria-label',tr(t)); if(on()) hud(false); });
     addEventListener('keydown',e=>{ if(e.key.toLowerCase()==='f'&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.target.matches('input,select')) flip(); }); } }
-document.body.classList.toggle('native',native); if(native) $('hint').textContent='隔空挥一挥手，或在屏幕上左右滑动'; if(!native) S.film=false;
+document.body.classList.toggle('native',native); if(native) say($('hint'),'隔空挥一挥手，或在屏幕上左右滑动'); if(!native) S.film=false;
 addEventListener('keydown',e=>{ if(e.target.matches('input,select')) return; if(open<0&&e.key==='ArrowRight') effect(fx+1,-1); if(open<0&&e.key==='ArrowLeft') effect(fx-1); if(e.key==='Escape'){ open>=0?closePhoto():sheet(null); } if(open>=0&&e.key==='ArrowRight') step(1); if(open>=0&&e.key==='ArrowLeft') step(-1); });
 
 // ── Music box: two carols old enough to belong to everyone
@@ -1178,7 +1264,7 @@ function sfx(name,vol=1){ if(!S.sound) return; const k=performance.now(); if(k-(
 for(const ev of ['pointerup','touchend','click']) addEventListener(ev,()=>audio(),{capture:true,passive:true});
 function ping(m,t,v){ const f=440*2**((m-69)/12); for(const [k,a,d] of [[1,.30,1.9],[3.98,.09,.55],[9.1,.03,.18]]){ const o=ac.createOscillator(), g=ac.createGain(); o.frequency.value=f*k; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(a*v,t+.004); g.gain.exponentialRampToValueAtTime(.0004,t+d); o.connect(g); g.connect(out); g.connect(wet); o.start(t); o.stop(t+d+.05); } }
 let beat=0; function music(){ if(native){ playing=!playing; $('bMusic').setAttribute('aria-pressed',playing); tell({t:'music',on:!!playing}); si=ni=0; beat=performance.now()+120; return; }
-  if(!audio()){ toast('这台设备不能播放声音'); return; }
+  if(!audio()){ toast(tr('这台设备不能播放声音')); return; }
   playing=!playing; $('bMusic').setAttribute('aria-pressed',playing); if(playing){ ac.resume(); nextT=ac.currentTime+.08; ni=0; } }
 setInterval(()=>{ if(native&&playing){ while(performance.now()>=beat){ const [m,d]=songs[si].n[ni]; if(m!=null) pulse=Math.max(pulse,.75); beat+=d*songs[si].b*1350; if(++ni>=songs[si].n.length){ ni=0; si=(si+1)%songs.length; } } return; }
   if(!playing||!ac) return; while(nextT<ac.currentTime+.35){ const s=songs[si], [m,d]=s.n[ni]; if(m!=null){ ping(m,nextT,.8); if(ni%3===0) ping(m-12,nextT,.35); setTimeout(()=>{ pulse=Math.max(pulse,.75); },Math.max(0,(nextT-ac.currentTime)*1000)); } nextT+=d*s.b*1.35; if(++ni>=s.n.length){ ni=0; si=(si+1)%songs.length; } } },90);
