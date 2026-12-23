@@ -6,7 +6,7 @@
 - `ios/DuoTree/tree.html`：和 `index.html` 相同的一份，给 app 用。改了一份就复制到另一份。
 - `ios/DuoTree/TreeView.swift`：每帧把折叠角度、折痕位置、眼睛和手的位置通过 `window.duo({...})` 交给网页。
 - `ios/DuoTree/HeadTracker.swift`：前置摄像头加 Vision，找眼睛和手掌。画面不保存、不上传。
-- `PROMPTS.md`：给用户复制的提示词。
+- `PROMPTS.md`：给用户复制的提示词。`docs/口播稿.md`：分享视频的口播稿。
 - `ios/DuoTree/SoundPlayer.swift`、`Sounds/`：app 用的声音。网页版的声音由代码现场合成。
 
 在 `index.html` 里常改的地方：默认设置搜 `const S = Object.assign`（`to` 是名字，`msg` 是祝福语）；四个效果的顺序搜 `const FX`；隔空挥手的灵敏度搜 `function wave`。
